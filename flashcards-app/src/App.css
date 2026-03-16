@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  min-width: 320px;
+  background-color: #faebd7;
+  background-image: url("https://img.freepik.com/free-vector/potted-plant-doodle-vector-background_53876-126321.jpg?w=2000");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+#root {
+  height: 100%;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #000;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #000;
+}
+
+.header h4 {
+  margin-bottom: 6px;
+}
+
+.header h5 {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.flashcard {
+  position: relative;
+  width: 700px;
+  max-width: 90vw;
+  min-height: 260px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 10px 25px #008158ac;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.flip-card-inner {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.flip-card-front {
+  background: #008158ac;
+  color: #000;
+}
+
+.flip-card-front.start-card {
+  background: #006837;
+  color: #fff;
+}
+
+.flip-card-front.watering {
+  background: #c7f2ff;
+}
+
+.flip-card-front.light {
+  background: #fff7b3;
+}
+
+.flip-card-front.general {
+  background: #e2fff6;
+}
+
+.flip-card-back {
+  background: #e2fff660;
+  transform: rotateY(180deg);
+}
+
+.flashcard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(1, 151, 96, 0.8);
+}
+
+.flashcard-text {
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #222324;
+}
+
+/* Guess form similar to demo */
+.guess-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+}
+
+.guess-label {
+  font-weight: 600;
+}
+
+.guess-input {
+  min-width: 220px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  font-size: 0.9rem;
+}
+
+.submit-button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #111827;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(17, 24, 39, 0.4);
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.submit-button:hover {
+  background: #020617;
+  transform: translateY(-1px);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(17, 24, 39, 0.4);
+}
+
+/* Feedback */
+.feedback {
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.feedback.correct {
+  color: #065324;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.feedback.incorrect {
+  color: #8e0303;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Navigation buttons like demo */
+.nav-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.nav-button {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: none;
+  background: #111827;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(17, 24, 39, 0.4);
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.nav-button:hover {
+  background: #020617;
+  transform: translateY(-1px);
+}
+
+.nav-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(17, 24, 39, 0.4);
+}
+
+.nav-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .flashcard {
+    min-height: 240px;
+    padding: 20px;
+  }
+
+  .flashcard-text {
+    font-size: 1rem;
+  }
+}
